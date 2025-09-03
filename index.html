@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School ERP</title>
+    <style>
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #eef2f7;
+        color: #333;
+      }
+
+      header {
+        background: linear-gradient(135deg, #4e73df, #224abe);
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      nav {
+        background: #2e59d9;
+        padding: 12px;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background 0.3s;
+      }
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .container {
+        padding: 30px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card h2 {
+        font-size: 20px;
+        margin-bottom: 12px;
+        color: #224abe;
+      }
+      .card p {
+        margin-bottom: 15px;
+        color: #555;
+      }
+
+      /* Login page - full centering */
+      #loginPage {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh; /* full screen height */
+        width: 100vw; /* full screen width */
+        background: linear-gradient(120deg, #4e73df, #1cc88a);
+      }
+      .login-box {
+        background: #fff;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+        width: 360px;
+        max-width: 90%; /* responsive on smaller screens */
+        text-align: center;
+      }
+      .login-box h2 {
+        margin-bottom: 20px;
+        color: #224abe;
+      }
+      input,
+      select,
+      button,
+      textarea {
+        width: 100%;
+        margin: 10px 0;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      button {
+        background: #4e73df;
+        color: #fff;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background: #224abe;
+      }
+
+      /* Hide pages initially */
+      .page {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page" style="display: flex">
+      <div class="login-box">
+        <h2>🔑 School ERP Login</h2>
+        <form onsubmit="return handleLogin(event)">
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter Username"
+            required
+          />
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+            required
+          />
+          <select id="role">
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+          </select>
+          <button type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboardPage" class="page">
+      <header id="dashboardTitle">Dashboard - School ERP</header>
+      <nav>
+        <a onclick="showPage('dashboardPage')">Dashboard</a>
+        <a onclick="showPage('assessmentPage')">Assessment</a>
+        <a onclick="logout()">Logout</a>
+      </nav>
+      <div class="container" id="dashboardContent"></div>
+    </div>
+
+    <!-- ASSESSMENT PAGE -->
+    <div id="assessmentPage" class="page">
+      <header>Assessment - School ERP</header>
+      <nav>
+        <a onclick="showPage('dashboardPage')">Dashboard</a>
+        <a onclick="showPage('assessmentPage')">Assessment</a>
+        <a onclick="logout()">Logout</a>
+      </nav>
+      <div class="container">
+        <div class="card">
+          <h2>📘 Midterm Exam</h2>
+          <p>Details about upcoming midterm exams will appear here...</p>
+        </div>
+        <div class="card">
+          <h2>📗 Final Exam</h2>
+          <p>Details about final exams and schedule...</p>
+        </div>
+        <div class="card">
+          <h2>🏆 Results</h2>
+          <p>View results after exams are published...</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentRole = null;
+
+      function handleLogin(e) {
+        e.preventDefault();
+        currentRole = document.getElementById("role").value;
+        document.getElementById("dashboardTitle").innerText =
+          (currentRole === "faculty" ? "👨‍🏫 Faculty " : "🎓 Student ") +
+          "Dashboard - School ERP";
+
+        loadDashboard();
+        showPage("dashboardPage");
+      }
+
+      function loadDashboard() {
+        const content = document.getElementById("dashboardContent");
+        content.innerHTML = ""; // reset content
+
+        if (currentRole === "student") {
+          content.innerHTML = `
+          <div class="card">
+            <h2>📊 My Attendance</h2>
+            <p>You have attended <strong>85%</strong> of your classes.</p>
+          </div>
+          <div class="card">
+            <h2>📄 Syllabus</h2>
+            <p>Download/view the syllabus for your courses.</p>
+            <button onclick="alert('Downloading syllabus...')">Download Syllabus</button>
+          </div>
+          <div class="card">
+            <h2>📅 Time Table</h2>
+            <p>Your timetable is updated weekly.</p>
+            <button onclick="alert('Opening timetable...')">View Timetable</button>
+          </div>
+        `;
+        } else if (currentRole === "faculty") {
+          content.innerHTML = `
+          <div class="card">
+            <h2>📝 Mark Attendance</h2>
+            <form onsubmit="submitAttendance(event)">
+              <label>Select Class:</label>
+              <select required>
+                <option>Class 10 - A</option>
+                <option>Class 10 - B</option>
+                <option>Class 12 - Science</option>
+              </select>
+              <label>Attendance:</label>
+              <select required>
+                <option>Present</option>
+                <option>Absent</option>
+              </select>
+              <button type="submit">Submit Attendance</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>📤 Upload Syllabus</h2>
+            <form onsubmit="uploadSyllabus(event)">
+              <input type="file" required>
+              <button type="submit">Upload</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>🔄 Update Time Table</h2>
+            <form onsubmit="updateTimetable(event)">
+              <textarea rows="3" placeholder="Enter timetable changes..." required></textarea>
+              <button type="submit">Save Update</button>
+            </form>
+          </div>
+        `;
+        }
+      }
+
+      function showPage(pageId) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => (p.style.display = "none"));
+        document.getElementById(pageId).style.display = "block";
+      }
+
+      function logout() {
+        currentRole = null;
+        showPage("loginPage");
+      }
+
+      // Faculty form handlers
+      function submitAttendance(e) {
+        e.preventDefault();
+        alert("✅ Attendance submitted successfully!");
+      }
+      function uploadSyllabus(e) {
+        e.preventDefault();
+        alert("✅ Syllabus uploaded successfully!");
+      }
+      function updateTimetable(e) {
+        e.preventDefault();
+        alert("✅ Timetable updated successfully!");
+      }
+    </script>
+  </body>
+</html>
